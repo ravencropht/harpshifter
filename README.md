@@ -4,7 +4,7 @@ Convert chromatic harp tabs to different diatonic tunings
 
 ---
 
-HarpShifter переводит табы, написанные для хроматической гармошки, в табы для 10-дырочной диатонической. Для каждого строя (richter, paddy-richter, natural-minor, harmonic-minor, melody-maker) он подбирает две гармошки, на которых мелодию играть проще всего, и показывает одну таблицу от самого простого варианта к самому сложному, с отметками об отсутствующих нотах, овербэндах и бендах на выдохе.
+HarpShifter переводит табы, написанные для хроматической гармошки, в табы для 10-дырочной диатонической в разных настройках (richter, paddy-richter, natural-minor, harmonic-minor, melody-maker) от простого к сложному. 
 
 - **Открыть:** двойной щелчок по `index.html`. Сеть, сборка и зависимости не нужны.
 - **Обновить строи:** `python3 build.py` (Python 3 с модулем PyYAML). Строи лежат в `tunings/*.yaml`.
@@ -17,7 +17,7 @@ HarpShifter переводит табы, написанные для хрома�
 
 ---
 
-HarpShifter converts tabs written for a chromatic harmonica into tabs for a 10-hole diatonic harmonica. For every tuning (richter, paddy-richter, natural-minor, harmonic-minor, melody-maker) it picks the two harmonicas that make the melody easiest to play and shows one table, simplest first, with the missing notes, overbends and blow bends called out. The interface is in Russian.
+HarpShifter converts tabs written for a chromatic harmonica into tabs for a 10-hole diatonic harmonica in different layouts (richter, paddy-richter, natural-minor, harmonic-minor, melody-maker) easiest first.
 
 - **Open:** double-click `index.html`. No network, build step or dependencies.
 - **Update the tunings:** `python3 build.py` (Python 3 with PyYAML). The tunings live in `tunings/*.yaml`.
