@@ -1,0 +1,11 @@
+name: melody-maker
+
+key: C
+
+holes: 10
+
+blow: [F3, A3, D4, F4, A4, C5, E5, A5, C6, F6]
+draw: [G3, C4, E4, G4, B4, D5, F5, G5, B5, D6]
+
+blow_bend_holes: []
+overbend_holes: []

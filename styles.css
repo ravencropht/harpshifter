@@ -1,0 +1,187 @@
+:root {
+  color-scheme: light;
+  --border: #d0d7de;
+  --muted: #57606a;
+  --soft: #f6f8fa;
+  --accent: #0969da;
+  --danger: #cf222e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  color: #1f2328;
+  background: #ffffff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+header p {
+  margin: 4px 0 16px;
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #ffffff;
+  color: inherit;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--soft);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #eaeef2;
+}
+
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+button.primary:hover {
+  background: #0860ca;
+}
+
+button.failed {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.message {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--soft);
+}
+
+.message.error {
+  color: var(--danger);
+  background: #ffebe9;
+}
+
+.errors {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--danger);
+}
+
+.parsed {
+  margin-top: 12px;
+}
+
+.parsed pre,
+.tab-text {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 14px;
+}
+
+.parsed pre {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  overflow-x: auto;
+  background: var(--soft);
+  border-radius: 6px;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.result-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  white-space: nowrap;
+}
+
+td.rank,
+td.key,
+td.score {
+  white-space: nowrap;
+}
+
+td.difficulty ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.tab-text {
+  min-width: 18rem;
+  white-space: pre;
+}
+
+td.tabs button {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.copy-field {
+  position: fixed;
+  top: 0;
+  left: -9999px;
+}

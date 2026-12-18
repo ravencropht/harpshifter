@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HarpShifter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>HarpShifter</h1>
+    <p>Переводит табы для хроматической гармошки в табы для диатонической и показывает, на какой гармошке (строй и тональность) мелодию играть проще всего.</p>
+  </header>
+  <main>
+    <section class="input">
+      <label for="tabs">Табы для хроматической гармошки</label>
+      <textarea id="tabs" rows="8" spellcheck="false" placeholder="Вставьте табы"></textarea>
+      <div class="buttons">
+        <button type="button" id="convert" class="primary">Перевести</button>
+        <button type="button" id="example">Пример</button>
+        <button type="button" id="choose-file">Выбрать файл .txt</button>
+        <input type="file" id="file" accept=".txt,text/plain" hidden>
+      </div>
+    </section>
+    <p id="message" aria-live="polite" hidden></p>
+    <ul id="errors" aria-live="polite" hidden></ul>
+    <details id="parsed-block" hidden>
+      <summary>Как прочитан ввод</summary>
+      <pre id="parsed"></pre>
+    </details>
+    <section id="result-box" hidden>
+      <div class="result-header">
+        <h2>Результат</h2>
+        <button type="button" id="copy-table">Копировать</button>
+      </div>
+      <div class="table-scroll">
+        <table id="result">
+          <thead>
+            <tr>
+              <th scope="col">№</th>
+              <th scope="col">Строй</th>
+              <th scope="col">Гармошка</th>
+              <th scope="col">Сложность</th>
+              <th scope="col">Табы</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="src/data.js"></script>
+  <script src="src/parser.js"></script>
+  <script src="src/engine.js"></script>
+  <script src="src/render.js"></script>
+</body>
+</html>

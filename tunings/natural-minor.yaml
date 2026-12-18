@@ -1,0 +1,11 @@
+name: natural-minor
+
+key: Am
+
+holes: 10
+
+blow: [D4, F4, A4, D5, F5, A5, D6, F6, A6, D7]
+draw: [E4, A4, C5, E5, G5, B5, C6, E6, G6, B6]
+
+blow_bend_holes: [9, 10]
+overbend_holes: []
