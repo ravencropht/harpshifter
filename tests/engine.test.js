@@ -145,11 +145,11 @@ test('output keeps groups and bars and uses the notation of the reference exampl
   assert.deepEqual(difficultyNotes(overbends), ['овербэнды: 2']);
 });
 
-test('the chromatic example gives ten sorted rows, the two best harmonicas of each tuning', () => {
+test('the chromatic example gives one sorted table with the two best harmonicas of each tuning', () => {
   const rows = recommend(parseExample().lines, data.tunings);
 
-  assert.equal(rows.length, 10);
-  assert.deepEqual(rows.map((row) => row.rank), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(rows.length, 2 * data.tunings.length);
+  assert.deepEqual(rows.map((row) => row.rank), Array.from({ length: rows.length }, (_, index) => index + 1));
 
   const harmonicas = new Set();
   data.tunings.forEach((tuning) => {
@@ -158,7 +158,7 @@ test('the chromatic example gives ten sorted rows, the two best harmonicas of ea
     assert.notEqual(own[0].key, own[1].key, tuning.name);
     own.forEach((row) => harmonicas.add(`${row.tuning} · ${row.key}`));
   });
-  assert.equal(harmonicas.size, 10);
+  assert.equal(harmonicas.size, rows.length);
 
   for (let index = 1; index < rows.length; index += 1) {
     const before = rows[index - 1];
@@ -255,4 +255,17 @@ test('every tuning and key derives one overbend per allowed hole from the higher
       });
     }
   });
+});
+
+test('the table grows by two rows for each tuning, whatever the number of tunings', () => {
+  const lines = parseExample().lines;
+  const extra = Object.assign({}, byName.richter, { name: 'extra' });
+  const base = recommend(lines, data.tunings);
+  const rows = recommend(lines, data.tunings.concat([extra]));
+
+  assert.equal(rows.length, base.length + 2);
+  assert.deepEqual(rows.map((row) => row.rank), Array.from({ length: rows.length }, (_, index) => index + 1));
+
+  const own = rows.filter((row) => row.tuning === 'extra');
+  assert.deepEqual(own.map((row) => row.key), base.filter((row) => row.tuning === 'richter').map((row) => row.key));
 });

@@ -39,7 +39,8 @@ test('the example and empty input go through the page logic as on the page', () 
   const example = convert(data.exampleText);
 
   assert.deepEqual([example.view.message, example.view.messageIsError, example.view.errors], [null, false, []]);
-  assert.deepEqual(example.view.rows.map((row) => row.rank), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(example.view.rows.length, 2 * data.tunings.length);
+  assert.deepEqual(example.view.rows.map((row) => row.rank), Array.from({ length: example.view.rows.length }, (_, index) => index + 1));
   assert.equal(example.view.parsedText.split('\n')[0], '5: A4 A5 A5 G5 G5 G5 A5 G5 G5 F5 F5');
   assert.deepEqual(example.warnings, []);
 

@@ -12,31 +12,30 @@ const data = require('../src/data.js');
 
 const byName = Object.fromEntries(data.tunings.map((tuning) => [tuning.name, tuning]));
 
-test('data.js holds the five tuning files in file-name order', () => {
-  assert.deepEqual(data.tunings.map((tuning) => tuning.name), [
-    'harmonic-minor',
-    'melody-maker',
-    'natural-minor',
-    'paddy-richter',
-    'richter',
-  ]);
-  assert.deepEqual(data.tunings.map((tuning) => tuning.keyLabel), ['Dm', 'C', 'Am', 'C', 'C']);
+test('data.js holds every tuning file in file-name order', () => {
+  const files = fs.readdirSync(path.join(ROOT, 'tunings')).filter((file) => file.endsWith('.yaml')).sort();
+  assert.deepEqual(data.tunings.map((tuning) => tuning.name), files.map((file) => file.replace(/\.yaml$/, '')));
 
-  const expected = {
-    'harmonic-minor': { blowBendHoles: [9, 10], overbendHoles: [], first: 62 },
-    'melody-maker': { blowBendHoles: [], overbendHoles: [], first: 53 },
-    'natural-minor': { blowBendHoles: [9, 10], overbendHoles: [], first: 62 },
-    'paddy-richter': { blowBendHoles: [8, 9, 10], overbendHoles: [4, 5, 6], first: 60 },
-    richter: { blowBendHoles: [8, 9, 10], overbendHoles: [4, 5, 6], first: 60 },
+  const known = {
+    'harmonic-minor': { keyLabel: 'Dm', blowBendHoles: [9, 10], overbendHoles: [], first: 62 },
+    'melody-maker': { keyLabel: 'C', blowBendHoles: [], overbendHoles: [], first: 53 },
+    'natural-minor': { keyLabel: 'Am', blowBendHoles: [9, 10], overbendHoles: [], first: 62 },
+    'paddy-richter': { keyLabel: 'C', blowBendHoles: [8, 9, 10], overbendHoles: [4, 5, 6], first: 60 },
+    richter: { keyLabel: 'C', blowBendHoles: [8, 9, 10], overbendHoles: [4, 5, 6], first: 60 },
   };
 
   for (const tuning of data.tunings) {
     assert.equal(tuning.holes, 10, tuning.name);
     assert.equal(tuning.blow.length, 10, tuning.name);
     assert.equal(tuning.draw.length, 10, tuning.name);
-    assert.deepEqual(tuning.blowBendHoles, expected[tuning.name].blowBendHoles, tuning.name);
-    assert.deepEqual(tuning.overbendHoles, expected[tuning.name].overbendHoles, tuning.name);
-    assert.equal(tuning.blow[0], expected[tuning.name].first, `${tuning.name}: note of hole 1 on blow`);
+    const expected = known[tuning.name];
+    if (expected === undefined) {
+      continue;
+    }
+    assert.equal(tuning.keyLabel, expected.keyLabel, tuning.name);
+    assert.deepEqual(tuning.blowBendHoles, expected.blowBendHoles, tuning.name);
+    assert.deepEqual(tuning.overbendHoles, expected.overbendHoles, tuning.name);
+    assert.equal(tuning.blow[0], expected.first, `${tuning.name}: note of hole 1 on blow`);
   }
 
   assert.deepEqual(byName.richter.blow, [60, 64, 67, 72, 76, 79, 84, 88, 91, 96]);

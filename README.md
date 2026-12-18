@@ -4,9 +4,10 @@ Convert chromatic harp tabs to different diatonic tunings
 
 ---
 
-HarpShifter переводит табы, написанные для хроматической гармошки, в табы для 10-дырочной диатонической в разных настройках (richter, paddy-richter, natural-minor, harmonic-minor, melody-maker) от простого к сложному. 
+HarpShifter переводит табы, написанные для хроматической гармошки, в табы для 10-дырочной диатонической в разных настройках от простого к сложному.
 
 - **Открыть:** двойной щелчок по `index.html`. Сеть, сборка и зависимости не нужны.
+- **Добавить строй:** скопируйте `tunings/richter.yaml`, переименуйте файл и поле `name`, впишите свою раскладку и запустите `python3 build.py`. В таблице появятся две строки для нового строя.
 - **Обновить строи:** `python3 build.py` (Python 3 с модулем PyYAML). Строи лежат в `tunings/*.yaml`.
 - **Проверки:** `node --test tests/*.test.js` (Node 22).
 
@@ -17,9 +18,10 @@ HarpShifter переводит табы, написанные для хрома�
 
 ---
 
-HarpShifter converts tabs written for a chromatic harmonica into tabs for a 10-hole diatonic harmonica in different layouts (richter, paddy-richter, natural-minor, harmonic-minor, melody-maker) easiest first.
+HarpShifter converts tabs written for a chromatic harmonica into tabs for a 10-hole diatonic harmonica in different layouts, easiest first.
 
 - **Open:** double-click `index.html`. No network, build step or dependencies.
+- **Add a tuning:** copy `tunings/richter.yaml`, rename the file and its `name` field, enter your layout and run `python3 build.py`. The table gets two rows for the new tuning.
 - **Update the tunings:** `python3 build.py` (Python 3 with PyYAML). The tunings live in `tunings/*.yaml`.
 - **Run the checks:** `node --test tests/*.test.js` (Node 22).
 
